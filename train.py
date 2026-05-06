@@ -24,9 +24,9 @@ from stable_baselines3.common.monitor import Monitor
 from hierarchical_env import HierarchicalDrivingEnv
 
 
-def make_env(headless=True, seed=42):
+def make_env(scenario_dir="scenarios/highway_long", headless=True, seed=42):
     """Create and wrap the environment."""
-    env = HierarchicalDrivingEnv(headless=headless, seed=seed)
+    env = HierarchicalDrivingEnv(scenario_dir=scenario_dir, headless=headless, seed=seed)
     env = Monitor(env)
     return env
 
@@ -43,6 +43,8 @@ def main():
                         help="Path to checkpoint to resume from")
     parser.add_argument("--lr", type=float, default=3e-4,
                         help="Learning rate")
+    parser.add_argument("--scenario", type=str, default="scenarios/highway_long",
+                        help="Path to SMARTS scenario")
     args = parser.parse_args()
 
     headless = args.headless.lower() != "false"
@@ -58,7 +60,7 @@ def main():
     print("=" * 60)
 
     # Create environment
-    env = make_env(headless=headless, seed=args.seed)
+    env = make_env(scenario_dir=args.scenario, headless=headless, seed=args.seed)
 
     # Callbacks
     checkpoint_dir = Path("./checkpoints/")
@@ -75,10 +77,10 @@ def main():
     if args.resume:
         print(f"\nResuming from: {args.resume}")
         model = PPO.load(args.resume, env=env)
-        # Boost exploration when resuming — reward function changed,
-        # agent needs to rediscover lane-change actions
-        model.ent_coef = 0.05
-        print(f"  → Entropy coef boosted to {model.ent_coef} for exploration")
+        # Lower entropy: policy already knows lane-changing.
+        # We now need tactical consistency, not random re-exploration.
+        model.ent_coef = 0.015
+        print(f"  → Entropy coef set to {model.ent_coef} for tactical refinement")
     else:
         model = PPO(
             "MlpPolicy",

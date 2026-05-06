@@ -20,6 +20,7 @@ from mpc_controller import (
 from smarts.core.agent_interface import AgentInterface, DoneCriteria
 from smarts.core.controllers import ActionSpaceType
 from smarts.sstudio.scenario_construction import build_scenarios
+from smarts.core.utils.core_math import radians_to_vec, vec_to_radians
 
 
 def run_full_mpc_validation(max_steps=300, headless=True, realtime_sleep=0.0, debug=False):
@@ -199,8 +200,6 @@ def run_full_mpc_validation(max_steps=300, headless=True, realtime_sleep=0.0, de
         
         # Heading mismatch: compare SMARTS heading with actual movement direction
         # IMPORTANT: Must use same convention for both
-        from smarts.core.utils.core_math import radians_to_vec
-        
         ego_state = agent_obs.get('ego_vehicle_state', {})
         heading_obs = float(ego_state.get('heading', 0))  # SMARTS heading
         lv = ego_state.get('linear_velocity')
@@ -301,7 +300,6 @@ def run_full_mpc_validation(max_steps=300, headless=True, realtime_sleep=0.0, de
 
         # recompute heading for the reference using SMARTS convention
         # CRITICAL: must use SMARTS heading (0=North), not math angle (0=East)
-        from smarts.core.utils.core_math import vec_to_radians
         
         theta_ref = np.zeros(N, dtype=np.float64)
         for k in range(N - 1):

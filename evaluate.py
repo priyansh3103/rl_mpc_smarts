@@ -17,17 +17,18 @@ from hierarchical_env import HierarchicalDrivingEnv
 from behavior_planner import ACTION_NAMES
 
 
-def evaluate(model_path, num_episodes=10, headless=False, seed=42):
+def evaluate(model_path, scenario_dir="scenarios/highway_long", num_episodes=10, headless=False, seed=42):
     """Run evaluation episodes and collect metrics."""
     print("=" * 60)
     print("HIERARCHICAL RL EVALUATION")
     print("=" * 60)
     print(f"  Model:      {model_path}")
+    print(f"  Scenario:   {scenario_dir}")
     print(f"  Episodes:   {num_episodes}")
     print(f"  Headless:   {headless}")
     print("=" * 60)
 
-    env = HierarchicalDrivingEnv(headless=headless, seed=seed)
+    env = HierarchicalDrivingEnv(scenario_dir=scenario_dir, headless=headless, seed=seed)
     model = PPO.load(model_path)
 
     # Metrics
@@ -102,10 +103,12 @@ def main():
                         help="Run headless (True/False)")
     parser.add_argument("--seed", type=int, default=42,
                         help="Random seed")
+    parser.add_argument("--scenario", type=str, default="scenarios/highway_long",
+                        help="Path to SMARTS scenario")
     args = parser.parse_args()
 
     headless = args.headless.lower() != "false"
-    evaluate(args.model, args.episodes, headless, args.seed)
+    evaluate(args.model, scenario_dir=args.scenario, num_episodes=args.episodes, headless=headless, seed=args.seed)
 
 
 if __name__ == "__main__":

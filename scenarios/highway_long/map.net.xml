@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-05-07T01:50:20.802054+05:30 by Eclipse SUMO netconvert 1.26.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="map.nod.xml"/>
+        <edge-files value="map.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="map.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,1500.00,0.00" origBoundary="0.00,0.00,1500.00,0.00" projParameter="!"/>
+
+    <edge id="gneE3" from="node1" to="node2" priority="1">
+        <lane id="gneE3_0" index="0" speed="13.89" length="1500.00" shape="0.00,-8.00 1500.00,-8.00"/>
+        <lane id="gneE3_1" index="1" speed="13.89" length="1500.00" shape="0.00,-4.80 1500.00,-4.80"/>
+        <lane id="gneE3_2" index="2" speed="13.89" length="1500.00" shape="0.00,-1.60 1500.00,-1.60"/>
+    </edge>
+
+    <junction id="node1" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-9.60"/>
+    <junction id="node2" type="dead_end" x="1500.00" y="0.00" incLanes="gneE3_0 gneE3_1 gneE3_2" intLanes="" shape="1500.00,-9.60 1500.00,0.00"/>
+
+</net>

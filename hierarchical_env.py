@@ -121,6 +121,12 @@ class HierarchicalDrivingEnv(gym.Env):
         self._last_lane = 0
         self._lane_change_count = 0
         self._total_reward = 0.0
+        # Outcome-based reward state
+        self._was_blocked = False
+        self._prev_front_dist = MAX_DETECT_DIST
+        self._prev_speed = 0.0
+        self._blocked_lane = None
+        self._prev_rl_action = KEEP_LANE
 
     def _make_smarts_env(self):
         """Create the underlying SMARTS environment."""
@@ -173,6 +179,11 @@ class HierarchicalDrivingEnv(gym.Env):
         self._prev_ego_pos = None
         self._lane_change_count = 0
         self._total_reward = 0.0
+        self._was_blocked = False
+        self._prev_front_dist = MAX_DETECT_DIST
+        self._prev_speed = 0.0
+        self._blocked_lane = None
+        self._prev_rl_action = KEEP_LANE
 
         # Extract ego state to initialize planner
         agent_obs = obs.get(AGENT_ID, {})
@@ -192,6 +203,20 @@ class HierarchicalDrivingEnv(gym.Env):
         The RL action is held constant for `action_repeat` SMARTS steps,
         while the low-level controllers run at full rate.
         """
+        # ── SIMPLE ACTION MASKING ──
+        # Prevent impossible lane changes and apply a mild penalty
+        invalid_action_penalty = 0.0
+        agent_obs = self._last_agent_obs
+        ego_state = agent_obs.get("ego_vehicle_state", {})
+        ego_lane = int(ego_state.get("lane_index", 0))
+
+        if rl_action == CHANGE_LEFT and ego_lane == NUM_LANES - 1:
+            rl_action = KEEP_LANE
+            invalid_action_penalty = -0.1
+        elif rl_action == CHANGE_RIGHT and ego_lane == 0:
+            rl_action = KEEP_LANE
+            invalid_action_penalty = -0.1
+
         total_reward = 0.0
         terminated = False
         truncated = False
@@ -206,6 +231,7 @@ class HierarchicalDrivingEnv(gym.Env):
             if terminated or truncated:
                 break
 
+        total_reward += invalid_action_penalty
         rl_obs = self._extract_observation(agent_obs)
         self._total_reward += total_reward
 
@@ -475,13 +501,14 @@ class HierarchicalDrivingEnv(gym.Env):
 
         Components:
           + forward progress (speed-based)
-          + maintaining cruise speed
-          + overtake bonus (lane change when blocked)
+          + alive bonus
+          + outcome-based escape bonus (cleared blockage)
+          + speed recovery bonus (moving faster after lane change)
           - collision penalty
           - off-road penalty
           - blocked penalty (stuck behind slow car with free lane)
-          - unsafe proximity to front vehicle
-          - lane change oscillation penalty
+          - unsafe proximity penalty
+          - small lane-change execution cost
         """
         ego_state = agent_obs.get("ego_vehicle_state", {})
         events = agent_obs.get("events", {})
@@ -498,10 +525,10 @@ class HierarchicalDrivingEnv(gym.Env):
         off_road = float(events.get("off_road", 0))
         off_road_penalty = -10.0 * off_road
 
-        # Lane change penalty — very small, only to prevent wild oscillation
+        # Small execution cost to prevent oscillation (not a big deterrent)
         lane_change_penalty = 0.0
         if rl_action in (CHANGE_LEFT, CHANGE_RIGHT):
-            lane_change_penalty = -0.02  # Reduced from -0.1 to not discourage lane changes
+            lane_change_penalty = -0.05
 
         # ── Neighbor analysis for proximity + blocked detection ──
         nvs = agent_obs.get("neighborhood_vehicle_states", {})
@@ -534,7 +561,6 @@ class HierarchicalDrivingEnv(gym.Env):
                 forward = dx * heading_vec[0] + dy * heading_vec[1]
                 dist = np.sqrt(dx**2 + dy**2)
 
-                # Same lane — front vehicle detection
                 if nv_lane == ego_lane and forward > 0:
                     if dist < front_dist:
                         front_dist = dist
@@ -542,29 +568,51 @@ class HierarchicalDrivingEnv(gym.Env):
                     if dist < 5.0:
                         proximity_penalty = -2.0
 
-                # Adjacent lane occupancy
                 if nv_lane == ego_lane + 1 and dist < 15.0:
                     left_free = False
                 if nv_lane == ego_lane - 1 and dist < 15.0:
                     right_free = False
 
-        # ── BLOCKED PENALTY: stuck behind slow car with free adjacent lane ──
-        # This is the KEY incentive for overtaking
+        # ── BLOCKED PENALTY ──
+        # Penalize staying stuck when a free adjacent lane exists.
         is_blocked = (front_dist < 20.0) and (front_speed < speed * 0.8)
         can_change = (left_free and ego_lane < NUM_LANES - 1) or \
                      (right_free and ego_lane > 0)
 
         if is_blocked and can_change:
-            # Penalize NOT changing lanes when blocked and it's safe to do so
             if rl_action not in (CHANGE_LEFT, CHANGE_RIGHT):
-                blocked_penalty = -1.0  # Strong signal: you should overtake!
-            else:
-                overtake_bonus = 1.5  # Reward for choosing to overtake when blocked
+                blocked_penalty = -1.0
 
-        # ── SUCCESSFUL OVERTAKE: reward for being faster than adjacent traffic ──
-        if rl_action in (CHANGE_LEFT, CHANGE_RIGHT) and is_blocked:
-            overtake_bonus += 0.5  # Extra bonus for attempting overtake while blocked
+        # ── OUTCOME-BASED OVERTAKE REWARD ──
+        # Reward RESULTS, not actions. This prevents reward hacking.
 
+        # 1. Escape bonus: was blocked last step, now have clear road ahead
+        if (
+            self._was_blocked
+            and front_dist > 25.0
+            and ego_lane != self._blocked_lane
+        ):
+            overtake_bonus += 1.5
+
+        # 2. Speed recovery: was blocked, ego is now meaningfully faster
+        if self._was_blocked and speed > self._prev_speed + 0.5:
+            overtake_bonus += 0.5
+
+        # ── Update outcome-tracking state for NEXT step ──
+        self._was_blocked = is_blocked
+        if is_blocked:
+            self._blocked_lane = ego_lane
+        self._prev_front_dist = front_dist
+        self._prev_speed = speed
+
+        repeated_action_penalty = 0.0
+
+        if (
+                rl_action == self._prev_rl_action
+                and rl_action in (CHANGE_LEFT, CHANGE_RIGHT)
+            ):
+                repeated_action_penalty = -0.05
+        self._prev_rl_action = rl_action
         # Alive bonus
         alive_bonus = 0.1
 
@@ -578,6 +626,7 @@ class HierarchicalDrivingEnv(gym.Env):
             + blocked_penalty
             + overtake_bonus
             + alive_bonus
+            + repeated_action_penalty
         )
 
         return float(reward)
