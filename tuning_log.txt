@@ -1,0 +1,1619 @@
+================================================================================
+                   MPC WEIGHT TUNING - SYSTEMATIC GRID SEARCH                   
+================================================================================
+
+Started: 2026-05-06 04:53:28
+
+Tuning Configuration:
+  W_V (velocity tracking):       [0.05, 0.1, 0.2, 0.3]
+  W_DELTA (steering penalty):    [0.1, 0.2, 0.25, 0.3, 0.4]
+  ANTI_STALL_PENALTY:            [0.5, 1.0, 1.5, 2.0, 3.0]
+  Total tests: 100
+  Steps per test: 100
+
+Fixed weights: {'W_X': 0.3, 'W_Y': 0.3, 'W_THETA': 0.2, 'W_A': 0.05, 'W_A_SMOOTH': 0.5, 'W_DELTA_SMOOTH': 0.5}
+
+[SETUP] Building scenario (one-time)...
+Traceback (most recent call last):
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/scenario_builder.py", line 45, in <module>
+    _build(args.scenario_py, args.seed)
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/scenario_builder.py", line 33, in _build
+    exec(code, {"__file__": scenario_py})
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/scenario.py", line 13, in <module>
+    gen_scenario(
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/genscenario.py", line 250, in gen_scenario
+    gen_traffic(
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/genscenario.py", line 399, in gen_traffic
+    saved_path = generator.plan_and_save(traffic, name, output_dir, seed=seed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/generators.py", line 191, in plan_and_save
+    subprocess.check_call(
+  File "/usr/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/home/ams-lab/Desktop/Priyansh_smarts/smarts_env/lib/python3.12/site-packages/sumo/bin/duarouter', '--unsorted-input', 'true', '--net-file', '/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/map.net.xml', '--route-files', '/tmp/tmp32zw0yof/trips.trips.xml', '--output-file', '/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/build/traffic/basic.rou.xml', '--seed', '42', '--ignore-errors', 'false', '--no-step-log', 'true', '--repair', 'true', '--error-log', '/home/ams-lab/.smarts/_duarouter_routing/traffic/basic.log']' returned non-zero exit status 1.
+Command '['/home/ams-lab/Desktop/Priyansh_smarts/smarts_env/bin/python', 'scenario_builder.py', '/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/scenario.py', '42']' returned non-zero exit status 1.
+✓ Scenario ready
+
+================================================================================
+
+[TEST 1/100] W_V=0.05, W_DELTA=0.10, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.24 m/s, δ=-0.062, err= 1.42m, stall=  2
+    Step  50: v=  0.03 m/s, δ=-0.008, err= 1.44m, stall= 27
+    Step  75: v=  0.02 m/s, δ=-0.006, err= 1.45m, stall= 52
+  ✓ RESULTS:
+    Tracking error:   1.285 m (max 1.665m)
+    Velocity:         2.37 m/s (range 0.00-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   76.0% (76/100 steps)
+    Solver failures:  0
+  SCORE: -14.09
+  *** NEW BEST SCORE: -14.09 ***
+
+
+[TEST 2/100] W_V=0.05, W_DELTA=0.10, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.71 m/s, δ=+0.500, err= 1.34m, stall=  0
+    Step  50: v=  0.02 m/s, δ=-0.013, err= 1.54m, stall= 24
+    Step  75: v=  0.02 m/s, δ=-0.013, err= 1.57m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   1.402 m (max 2.107m)
+    Velocity:         2.57 m/s (range 0.01-16.67)
+    Off-road ratio:   66.0% (66/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -46.30
+
+[TEST 3/100] W_V=0.05, W_DELTA=0.10, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.88 m/s, δ=-0.157, err= 1.34m, stall=  1
+    Step  50: v=  0.14 m/s, δ=-0.051, err= 1.63m, stall= 26
+    Step  75: v=  0.13 m/s, δ=-0.052, err= 1.78m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.447 m (max 1.893m)
+    Velocity:         2.46 m/s (range 0.06-16.67)
+    Off-road ratio:   54.0% (54/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -40.95
+
+[TEST 4/100] W_V=0.05, W_DELTA=0.10, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.06 m/s, δ=-0.248, err= 1.01m, stall=  0
+    Step  50: v=  0.42 m/s, δ=-0.163, err= 1.68m, stall= 25
+    Step  75: v=  0.37 m/s, δ=-0.169, err= 2.16m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.621 m (max 2.730m)
+    Velocity:         2.69 m/s (range 0.36-16.67)
+    Off-road ratio:   53.0% (53/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -40.32
+
+[TEST 5/100] W_V=0.05, W_DELTA=0.10, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.10 m/s, δ=-0.214, err= 2.59m, stall=  0
+    Step  50: v=  0.72 m/s, δ=-0.186, err= 3.57m, stall= 25
+    Step  75: v=  0.69 m/s, δ=-0.206, err= 4.30m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   3.232 m (max 5.144m)
+    Velocity:         2.91 m/s (range 0.66-16.67)
+    Off-road ratio:   82.0% (82/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -56.43
+
+[TEST 6/100] W_V=0.05, W_DELTA=0.20, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.36 m/s, δ=-0.085, err= 1.07m, stall=  0
+    Step  50: v=  0.01 m/s, δ=-0.001, err= 1.05m, stall= 25
+    Step  75: v=  0.01 m/s, δ=-0.001, err= 1.07m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.037 m (max 2.124m)
+    Velocity:         2.52 m/s (range 0.01-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -13.24
+  *** NEW BEST SCORE: -13.24 ***
+
+
+[TEST 7/100] W_V=0.05, W_DELTA=0.20, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.83 m/s, δ=-0.110, err= 1.07m, stall=  1
+    Step  50: v=  0.02 m/s, δ=-0.005, err= 1.15m, stall= 26
+    Step  75: v=  0.02 m/s, δ=-0.005, err= 1.15m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.056 m (max 1.924m)
+    Velocity:         2.39 m/s (range 0.00-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -13.56
+
+[TEST 8/100] W_V=0.05, W_DELTA=0.20, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.85 m/s, δ=-0.118, err= 1.28m, stall=  1
+    Step  50: v=  0.18 m/s, δ=-0.063, err= 1.58m, stall= 26
+    Step  75: v=  0.04 m/s, δ=-0.019, err= 1.69m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.401 m (max 1.796m)
+    Velocity:         2.44 m/s (range 0.03-16.67)
+    Off-road ratio:   48.0% (48/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -37.90
+
+[TEST 9/100] W_V=0.05, W_DELTA=0.20, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.01 m/s, δ=-0.231, err= 1.08m, stall=  0
+    Step  50: v=  0.41 m/s, δ=-0.089, err= 1.75m, stall= 25
+    Step  75: v=  0.37 m/s, δ=-0.110, err= 2.22m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.701 m (max 2.812m)
+    Velocity:         2.68 m/s (range 0.36-16.67)
+    Off-road ratio:   56.0% (56/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -41.90
+
+[TEST 10/100] W_V=0.05, W_DELTA=0.20, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.497, err= 0.18m, stall=  0
+    Step  25: v=  1.16 m/s, δ=-0.199, err= 1.06m, stall=  0
+    Step  50: v=  0.78 m/s, δ=-0.170, err= 2.07m, stall= 24
+    Step  75: v=  0.74 m/s, δ=-0.280, err= 3.20m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   2.169 m (max 4.058m)
+    Velocity:         2.93 m/s (range 0.67-16.67)
+    Off-road ratio:   63.0% (63/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -45.57
+
+[TEST 11/100] W_V=0.05, W_DELTA=0.25, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.10 m/s, δ=+0.500, err= 1.09m, stall=  0
+    Step  50: v=  0.01 m/s, δ=-0.002, err= 1.29m, stall= 24
+    Step  75: v=  0.01 m/s, δ=-0.002, err= 1.30m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   1.202 m (max 2.089m)
+    Velocity:         2.56 m/s (range 0.01-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -13.10
+  *** NEW BEST SCORE: -13.10 ***
+
+
+[TEST 12/100] W_V=0.05, W_DELTA=0.25, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  0.78 m/s, δ=-0.087, err= 1.16m, stall=  1
+    Step  50: v=  0.02 m/s, δ=-0.008, err= 1.20m, stall= 26
+    Step  75: v=  0.02 m/s, δ=-0.008, err= 1.21m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.095 m (max 1.845m)
+    Velocity:         2.37 m/s (range 0.00-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -13.59
+
+[TEST 13/100] W_V=0.05, W_DELTA=0.25, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  0.86 m/s, δ=-0.156, err= 1.18m, stall=  1
+    Step  50: v=  0.09 m/s, δ=-0.022, err= 1.45m, stall= 26
+    Step  75: v=  0.10 m/s, δ=-0.024, err= 1.57m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.299 m (max 1.666m)
+    Velocity:         2.43 m/s (range 0.00-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -13.80
+
+[TEST 14/100] W_V=0.05, W_DELTA=0.25, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.69 m/s, δ=-0.072, err= 2.07m, stall=  2
+    Step  50: v=  0.38 m/s, δ=-0.074, err= 2.73m, stall= 27
+    Step  75: v=  0.34 m/s, δ=-0.128, err= 3.30m, stall= 52
+  ✓ RESULTS:
+    Tracking error:   2.490 m (max 3.789m)
+    Velocity:         2.54 m/s (range 0.32-16.67)
+    Off-road ratio:   80.0% (80/100 steps)
+    Stalling ratio:   76.0% (76/100 steps)
+    Solver failures:  0
+  SCORE: -55.29
+
+[TEST 15/100] W_V=0.05, W_DELTA=0.25, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.14 m/s, δ=-0.196, err= 1.16m, stall=  0
+    Step  50: v=  0.78 m/s, δ=-0.144, err= 2.30m, stall= 25
+    Step  75: v=  0.75 m/s, δ=-0.185, err= 3.32m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   2.261 m (max 4.227m)
+    Velocity:         2.92 m/s (range 0.67-16.67)
+    Off-road ratio:   66.0% (66/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -47.46
+
+[TEST 16/100] W_V=0.05, W_DELTA=0.30, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.05 m/s, δ=-0.005, err= 1.74m, stall=  3
+    Step  50: v=  0.02 m/s, δ=-0.002, err= 1.60m, stall= 28
+    Step  75: v=  0.00 m/s, δ=-0.001, err= 1.60m, stall= 53
+  ✓ RESULTS:
+    Tracking error:   1.435 m (max 1.747m)
+    Velocity:         2.21 m/s (range 0.00-16.67)
+    Off-road ratio:   78.0% (78/100 steps)
+    Stalling ratio:   77.0% (77/100 steps)
+    Solver failures:  0
+  SCORE: -53.53
+
+[TEST 17/100] W_V=0.05, W_DELTA=0.30, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.38 m/s, δ=-0.042, err= 1.32m, stall=  2
+    Step  50: v=  0.02 m/s, δ=-0.007, err= 1.36m, stall= 27
+    Step  75: v=  0.03 m/s, δ=-0.007, err= 1.34m, stall= 52
+  ✓ RESULTS:
+    Tracking error:   1.207 m (max 1.639m)
+    Velocity:         2.31 m/s (range 0.00-16.67)
+    Off-road ratio:   1.0% (1/100 steps)
+    Stalling ratio:   76.0% (76/100 steps)
+    Solver failures:  0
+  SCORE: -14.51
+
+[TEST 18/100] W_V=0.05, W_DELTA=0.30, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.85 m/s, δ=-0.094, err= 2.33m, stall=  1
+    Step  50: v=  0.03 m/s, δ=-0.019, err= 2.47m, stall= 26
+    Step  75: v=  0.03 m/s, δ=-0.018, err= 2.56m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   2.151 m (max 2.575m)
+    Velocity:         2.43 m/s (range 0.01-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -54.15
+
+[TEST 19/100] W_V=0.05, W_DELTA=0.30, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.92 m/s, δ=-0.037, err= 2.58m, stall=  1
+    Step  50: v=  0.35 m/s, δ=-0.092, err= 3.17m, stall= 26
+    Step  75: v=  0.28 m/s, δ=-0.050, err= 3.65m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   2.834 m (max 4.056m)
+    Velocity:         2.63 m/s (range 0.27-16.67)
+    Off-road ratio:   82.0% (82/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -56.33
+
+[TEST 20/100] W_V=0.05, W_DELTA=0.30, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.235, err= 0.18m, stall=  0
+    Step  25: v=  0.95 m/s, δ=-0.101, err= 2.20m, stall=  1
+    Step  50: v=  0.73 m/s, δ=-0.243, err= 3.43m, stall= 26
+    Step  75: v=  0.69 m/s, δ=-0.154, err= 4.41m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   3.074 m (max 5.149m)
+    Velocity:         2.78 m/s (range 0.66-16.67)
+    Off-road ratio:   81.0% (81/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -56.07
+
+[TEST 21/100] W_V=0.05, W_DELTA=0.40, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.56 m/s, δ=-0.072, err= 1.37m, stall=  1
+    Step  50: v=  0.03 m/s, δ=-0.004, err= 1.41m, stall= 26
+    Step  75: v=  0.01 m/s, δ=-0.001, err= 1.42m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.249 m (max 1.582m)
+    Velocity:         2.37 m/s (range 0.01-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -13.75
+
+[TEST 22/100] W_V=0.05, W_DELTA=0.40, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.13 m/s, δ=-0.012, err= 1.71m, stall=  3
+    Step  50: v=  0.01 m/s, δ=-0.002, err= 1.74m, stall= 28
+    Step  75: v=  0.03 m/s, δ=-0.003, err= 1.75m, stall= 53
+  ✓ RESULTS:
+    Tracking error:   1.534 m (max 1.830m)
+    Velocity:         2.22 m/s (range 0.01-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   77.0% (77/100 steps)
+    Solver failures:  0
+  SCORE: -54.13
+
+[TEST 23/100] W_V=0.05, W_DELTA=0.40, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.88 m/s, δ=-0.087, err= 1.04m, stall=  1
+    Step  50: v=  0.15 m/s, δ=-0.018, err= 1.33m, stall= 26
+    Step  75: v=  0.06 m/s, δ=-0.011, err= 1.48m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.240 m (max 1.769m)
+    Velocity:         2.44 m/s (range 0.03-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -13.74
+
+[TEST 24/100] W_V=0.05, W_DELTA=0.40, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.91 m/s, δ=-0.047, err= 3.03m, stall=  1
+    Step  50: v=  0.31 m/s, δ=-0.071, err= 3.64m, stall= 26
+    Step  75: v=  0.29 m/s, δ=-0.073, err= 4.11m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   3.243 m (max 4.540m)
+    Velocity:         2.61 m/s (range 0.24-16.67)
+    Off-road ratio:   85.0% (85/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -58.24
+
+[TEST 25/100] W_V=0.05, W_DELTA=0.40, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.440, err= 0.18m, stall=  0
+    Step  25: v=  1.09 m/s, δ=-0.024, err= 2.71m, stall=  0
+    Step  50: v=  0.70 m/s, δ=-0.083, err= 3.82m, stall= 25
+    Step  75: v=  0.67 m/s, δ=-0.132, err= 4.64m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   3.468 m (max 5.624m)
+    Velocity:         2.90 m/s (range 0.65-16.67)
+    Off-road ratio:   83.0% (83/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -57.17
+
+[TEST 26/100] W_V=0.10, W_DELTA=0.10, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.91 m/s, δ=+0.500, err= 1.09m, stall=  0
+    Step  50: v=  0.02 m/s, δ=-0.009, err= 1.32m, stall= 24
+    Step  75: v=  0.01 m/s, δ=-0.008, err= 1.35m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   1.226 m (max 2.054m)
+    Velocity:         2.57 m/s (range 0.01-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -13.13
+
+[TEST 27/100] W_V=0.10, W_DELTA=0.10, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.01 m/s, δ=-0.208, err= 1.47m, stall=  0
+    Step  50: v=  0.02 m/s, δ=-0.063, err= 1.59m, stall= 25
+    Step  75: v=  0.02 m/s, δ=-0.062, err= 1.61m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.387 m (max 1.639m)
+    Velocity:         2.40 m/s (range 0.01-16.67)
+    Off-road ratio:   39.0% (39/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -33.09
+
+[TEST 28/100] W_V=0.10, W_DELTA=0.10, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.88 m/s, δ=-0.500, err= 0.96m, stall=  0
+    Step  50: v=  0.36 m/s, δ=-0.168, err= 1.75m, stall= 23
+    Step  75: v=  0.29 m/s, δ=-0.202, err= 2.23m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   1.726 m (max 2.637m)
+    Velocity:         2.80 m/s (range 0.23-16.67)
+    Off-road ratio:   56.0% (56/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -41.33
+
+[TEST 29/100] W_V=0.10, W_DELTA=0.10, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.74 m/s, δ=-0.416, err= 1.15m, stall=  0
+    Step  50: v=  0.59 m/s, δ=-0.216, err= 2.06m, stall= 23
+    Step  75: v=  0.53 m/s, δ=-0.192, err= 2.81m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   2.030 m (max 3.405m)
+    Velocity:         2.93 m/s (range 0.47-16.67)
+    Off-road ratio:   63.0% (63/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -45.13
+
+[TEST 30/100] W_V=0.10, W_DELTA=0.10, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.56 m/s, δ=-0.215, err= 1.61m, stall=  0
+    Step  50: v=  0.89 m/s, δ=-0.218, err= 2.79m, stall= 22
+    Step  75: v=  0.82 m/s, δ=-0.180, err= 3.79m, stall= 47
+  ✓ RESULTS:
+    Tracking error:   2.624 m (max 4.625m)
+    Velocity:         3.12 m/s (range 0.78-16.67)
+    Off-road ratio:   75.0% (75/100 steps)
+    Stalling ratio:   71.0% (71/100 steps)
+    Solver failures:  0
+  SCORE: -51.42
+
+[TEST 31/100] W_V=0.10, W_DELTA=0.20, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.71 m/s, δ=-0.134, err= 1.58m, stall=  1
+    Step  50: v=  0.03 m/s, δ=-0.009, err= 1.63m, stall= 26
+    Step  75: v=  0.02 m/s, δ=-0.007, err= 1.63m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.424 m (max 1.663m)
+    Velocity:         2.40 m/s (range 0.01-16.67)
+    Off-road ratio:   74.0% (74/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -50.92
+
+[TEST 32/100] W_V=0.10, W_DELTA=0.20, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  1.12 m/s, δ=-0.207, err= 1.03m, stall=  0
+    Step  50: v=  0.03 m/s, δ=-0.020, err= 1.19m, stall= 25
+    Step  75: v=  0.03 m/s, δ=-0.019, err= 1.20m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.107 m (max 1.905m)
+    Velocity:         2.46 m/s (range 0.01-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -13.31
+
+[TEST 33/100] W_V=0.10, W_DELTA=0.20, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.323, err= 0.18m, stall=  0
+    Step  25: v=  1.78 m/s, δ=-0.386, err= 1.02m, stall=  0
+    Step  50: v=  0.33 m/s, δ=-0.096, err= 1.77m, stall= 24
+    Step  75: v=  0.30 m/s, δ=-0.149, err= 2.28m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   1.743 m (max 2.715m)
+    Velocity:         2.77 m/s (range 0.27-16.67)
+    Off-road ratio:   57.0% (57/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -42.14
+
+[TEST 34/100] W_V=0.10, W_DELTA=0.20, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.68 m/s, δ=+0.500, err= 1.33m, stall=  0
+    Step  50: v=  0.59 m/s, δ=-0.116, err= 2.27m, stall= 23
+    Step  75: v=  0.54 m/s, δ=-0.200, err= 3.04m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   2.177 m (max 3.653m)
+    Velocity:         2.92 m/s (range 0.46-16.67)
+    Off-road ratio:   70.0% (70/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -48.78
+
+[TEST 35/100] W_V=0.10, W_DELTA=0.20, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.453, err= 0.18m, stall=  0
+    Step  25: v=  1.19 m/s, δ=-0.099, err= 3.02m, stall=  0
+    Step  50: v=  0.84 m/s, δ=-0.147, err= 4.20m, stall= 24
+    Step  75: v=  0.78 m/s, δ=-0.185, err= 5.03m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   3.798 m (max 6.009m)
+    Velocity:         2.97 m/s (range 0.77-16.67)
+    Off-road ratio:   84.0% (84/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -57.70
+
+[TEST 36/100] W_V=0.10, W_DELTA=0.25, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.90 m/s, δ=+0.500, err= 0.99m, stall=  0
+    Step  50: v=  0.01 m/s, δ=-0.003, err= 1.21m, stall= 24
+    Step  75: v=  0.03 m/s, δ=-0.004, err= 1.25m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   1.150 m (max 2.089m)
+    Velocity:         2.56 m/s (range 0.01-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -13.05
+  *** NEW BEST SCORE: -13.05 ***
+
+
+[TEST 37/100] W_V=0.10, W_DELTA=0.25, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.88 m/s, δ=-0.134, err= 1.38m, stall=  1
+    Step  50: v=  0.01 m/s, δ=-0.019, err= 1.51m, stall= 26
+    Step  75: v=  0.03 m/s, δ=-0.022, err= 1.54m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.348 m (max 1.862m)
+    Velocity:         2.41 m/s (range 0.01-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -13.85
+
+[TEST 38/100] W_V=0.10, W_DELTA=0.25, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.498, err= 0.18m, stall=  0
+    Step  25: v=  0.98 m/s, δ=-0.264, err= 1.72m, stall=  1
+    Step  50: v=  0.28 m/s, δ=-0.060, err= 2.30m, stall= 26
+    Step  75: v=  0.26 m/s, δ=-0.066, err= 2.71m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   2.064 m (max 3.086m)
+    Velocity:         2.59 m/s (range 0.23-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -52.56
+
+[TEST 39/100] W_V=0.10, W_DELTA=0.25, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.89 m/s, δ=-0.126, err= 2.15m, stall=  1
+    Step  50: v=  0.52 m/s, δ=-0.191, err= 3.07m, stall= 26
+    Step  75: v=  0.49 m/s, δ=-0.130, err= 3.83m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   2.797 m (max 4.457m)
+    Velocity:         2.67 m/s (range 0.45-16.67)
+    Off-road ratio:   80.0% (80/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -55.30
+
+[TEST 40/100] W_V=0.10, W_DELTA=0.25, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.35 m/s, δ=-0.311, err= 1.39m, stall=  0
+    Step  50: v=  0.88 m/s, δ=-0.201, err= 2.55m, stall= 23
+    Step  75: v=  0.84 m/s, δ=-0.279, err= 3.77m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   2.552 m (max 4.669m)
+    Velocity:         3.02 m/s (range 0.78-16.67)
+    Off-road ratio:   71.0% (71/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -49.65
+
+[TEST 41/100] W_V=0.10, W_DELTA=0.30, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.87 m/s, δ=-0.097, err= 1.44m, stall=  1
+    Step  50: v=  0.01 m/s, δ=-0.003, err= 1.46m, stall= 26
+    Step  75: v=  0.02 m/s, δ=-0.004, err= 1.45m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.280 m (max 1.612m)
+    Velocity:         2.38 m/s (range 0.00-16.67)
+    Off-road ratio:   0.0% (0/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -13.78
+
+[TEST 42/100] W_V=0.10, W_DELTA=0.30, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.39 m/s, δ=+0.079, err= 1.48m, stall=  0
+    Step  50: v=  0.02 m/s, δ=-0.008, err= 1.68m, stall= 25
+    Step  75: v=  0.02 m/s, δ=-0.008, err= 1.71m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.485 m (max 1.910m)
+    Velocity:         2.51 m/s (range 0.01-16.67)
+    Off-road ratio:   73.0% (73/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -50.19
+
+[TEST 43/100] W_V=0.10, W_DELTA=0.30, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  0.93 m/s, δ=-0.222, err= 1.42m, stall=  1
+    Step  50: v=  0.34 m/s, δ=-0.103, err= 2.03m, stall= 26
+    Step  75: v=  0.27 m/s, δ=-0.058, err= 2.47m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   1.870 m (max 2.868m)
+    Velocity:         2.56 m/s (range 0.25-16.67)
+    Off-road ratio:   69.0% (69/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -48.87
+
+[TEST 44/100] W_V=0.10, W_DELTA=0.30, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.13 m/s, δ=-0.185, err= 2.52m, stall=  0
+    Step  50: v=  0.50 m/s, δ=-0.058, err= 3.34m, stall= 25
+    Step  75: v=  0.47 m/s, δ=-0.084, err= 4.01m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   2.988 m (max 4.534m)
+    Velocity:         2.77 m/s (range 0.43-16.67)
+    Off-road ratio:   80.0% (80/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -55.19
+
+[TEST 45/100] W_V=0.10, W_DELTA=0.30, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.20 m/s, δ=-0.044, err= 3.10m, stall=  0
+    Step  50: v=  0.84 m/s, δ=-0.218, err= 4.32m, stall= 24
+    Step  75: v=  0.77 m/s, δ=-0.171, err= 5.19m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   3.910 m (max 6.207m)
+    Velocity:         2.98 m/s (range 0.76-16.67)
+    Off-road ratio:   84.0% (84/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -57.81
+
+[TEST 46/100] W_V=0.10, W_DELTA=0.40, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.32 m/s, δ=+0.019, err= 1.51m, stall=  0
+    Step  50: v=  0.02 m/s, δ=-0.002, err= 1.61m, stall= 25
+    Step  75: v=  0.01 m/s, δ=-0.001, err= 1.63m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.435 m (max 1.904m)
+    Velocity:         2.49 m/s (range 0.01-16.67)
+    Off-road ratio:   68.0% (68/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -47.63
+
+[TEST 47/100] W_V=0.10, W_DELTA=0.40, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  1.01 m/s, δ=-0.056, err= 1.51m, stall=  0
+    Step  50: v=  0.02 m/s, δ=-0.010, err= 1.66m, stall= 25
+    Step  75: v=  0.01 m/s, δ=-0.008, err= 1.67m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.437 m (max 1.689m)
+    Velocity:         2.40 m/s (range 0.01-16.67)
+    Off-road ratio:   72.0% (72/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -49.64
+
+[TEST 48/100] W_V=0.10, W_DELTA=0.40, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.18 m/s, δ=-0.194, err= 1.55m, stall=  0
+    Step  50: v=  0.29 m/s, δ=-0.037, err= 2.13m, stall= 25
+    Step  75: v=  0.26 m/s, δ=-0.041, err= 2.56m, stall= 50
+  ✓ RESULTS:
+    Tracking error:   1.935 m (max 2.883m)
+    Velocity:         2.60 m/s (range 0.25-16.67)
+    Off-road ratio:   74.0% (74/100 steps)
+    Stalling ratio:   74.0% (74/100 steps)
+    Solver failures:  0
+  SCORE: -51.14
+
+[TEST 49/100] W_V=0.10, W_DELTA=0.40, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  0.87 m/s, δ=-0.043, err= 2.01m, stall=  1
+    Step  50: v=  0.54 m/s, δ=-0.141, err= 2.97m, stall= 26
+    Step  75: v=  0.51 m/s, δ=-0.147, err= 3.78m, stall= 51
+  ✓ RESULTS:
+    Tracking error:   2.733 m (max 4.459m)
+    Velocity:         2.64 m/s (range 0.43-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   75.0% (75/100 steps)
+    Solver failures:  0
+  SCORE: -54.73
+
+[TEST 50/100] W_V=0.10, W_DELTA=0.40, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.22 m/s, δ=-0.172, err= 2.35m, stall=  0
+    Step  50: v=  0.84 m/s, δ=-0.105, err= 3.61m, stall= 24
+    Step  75: v=  0.81 m/s, δ=-0.170, err= 4.66m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   3.338 m (max 5.698m)
+    Velocity:         2.99 m/s (range 0.76-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -54.74
+
+[TEST 51/100] W_V=0.20, W_DELTA=0.10, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.66 m/s, δ=+0.500, err= 1.17m, stall=  0
+    Step  50: v=  0.08 m/s, δ=-0.096, err= 1.90m, stall= 22
+    Step  75: v=  0.01 m/s, δ=-0.073, err= 1.99m, stall= 47
+  ✓ RESULTS:
+    Tracking error:   1.666 m (max 2.106m)
+    Velocity:         2.70 m/s (range 0.01-16.67)
+    Off-road ratio:   71.0% (71/100 steps)
+    Stalling ratio:   71.0% (71/100 steps)
+    Solver failures:  0
+  SCORE: -48.47
+
+[TEST 52/100] W_V=0.20, W_DELTA=0.10, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.391, err= 0.18m, stall=  0
+    Step  25: v=  2.47 m/s, δ=+0.500, err= 1.15m, stall=  0
+    Step  50: v=  0.50 m/s, δ=-0.236, err= 2.24m, stall= 21
+    Step  75: v=  0.39 m/s, δ=-0.151, err= 2.81m, stall= 46
+  ✓ RESULTS:
+    Tracking error:   2.078 m (max 3.133m)
+    Velocity:         2.93 m/s (range 0.34-16.67)
+    Off-road ratio:   70.0% (70/100 steps)
+    Stalling ratio:   70.0% (70/100 steps)
+    Solver failures:  0
+  SCORE: -48.08
+
+[TEST 53/100] W_V=0.20, W_DELTA=0.10, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.72 m/s, δ=+0.500, err= 1.59m, stall=  0
+    Step  50: v=  0.73 m/s, δ=-0.208, err= 2.61m, stall= 22
+    Step  75: v=  0.67 m/s, δ=-0.275, err= 3.55m, stall= 47
+  ✓ RESULTS:
+    Tracking error:   2.500 m (max 4.242m)
+    Velocity:         2.96 m/s (range 0.59-16.67)
+    Off-road ratio:   74.0% (74/100 steps)
+    Stalling ratio:   71.0% (71/100 steps)
+    Solver failures:  0
+  SCORE: -50.80
+
+[TEST 54/100] W_V=0.20, W_DELTA=0.10, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.00 m/s, δ=+0.500, err= 1.46m, stall=  0
+    Step  50: v=  0.92 m/s, δ=-0.219, err= 2.75m, stall= 20
+    Step  75: v=  0.83 m/s, δ=-0.177, err= 3.74m, stall= 45
+  ✓ RESULTS:
+    Tracking error:   2.581 m (max 4.593m)
+    Velocity:         3.12 m/s (range 0.78-16.67)
+    Off-road ratio:   73.0% (73/100 steps)
+    Stalling ratio:   69.0% (69/100 steps)
+    Solver failures:  0
+  SCORE: -49.78
+
+[TEST 55/100] W_V=0.20, W_DELTA=0.10, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.06 m/s, δ=+0.500, err= 1.38m, stall=  0
+    Step  50: v=  1.11 m/s, δ=-0.324, err= 2.90m, stall=  0
+    Step  75: v=  1.04 m/s, δ=-0.244, err= 4.03m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   2.793 m (max 5.293m)
+    Velocity:         3.28 m/s (range 0.99-16.67)
+    Off-road ratio:   73.0% (73/100 steps)
+    Stalling ratio:   5.0% (5/100 steps)
+    Solver failures:  0
+  SCORE: -30.79
+
+[TEST 56/100] W_V=0.20, W_DELTA=0.20, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.61 m/s, δ=-0.359, err= 1.62m, stall=  0
+    Step  50: v=  0.00 m/s, δ=-0.020, err= 1.94m, stall= 24
+    Step  75: v=  0.01 m/s, δ=-0.021, err= 1.95m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   1.649 m (max 1.957m)
+    Velocity:         2.46 m/s (range 0.00-16.67)
+    Off-road ratio:   75.0% (75/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -51.05
+
+[TEST 57/100] W_V=0.20, W_DELTA=0.20, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.326, err= 0.18m, stall=  0
+    Step  25: v=  1.42 m/s, δ=-0.316, err= 2.81m, stall=  0
+    Step  50: v=  0.42 m/s, δ=-0.173, err= 3.57m, stall= 24
+    Step  75: v=  0.32 m/s, δ=-0.109, err= 4.10m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   3.148 m (max 4.523m)
+    Velocity:         2.68 m/s (range 0.29-16.67)
+    Off-road ratio:   82.0% (82/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -56.05
+
+[TEST 58/100] W_V=0.20, W_DELTA=0.20, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.71 m/s, δ=-0.352, err= 2.94m, stall=  0
+    Step  50: v=  0.65 m/s, δ=-0.127, err= 3.94m, stall= 23
+    Step  75: v=  0.60 m/s, δ=-0.160, err= 4.61m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   3.498 m (max 5.388m)
+    Velocity:         2.91 m/s (range 0.58-16.67)
+    Off-road ratio:   83.0% (83/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -56.60
+
+[TEST 59/100] W_V=0.20, W_DELTA=0.20, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.58 m/s, δ=-0.438, err= 2.41m, stall=  0
+    Step  50: v=  0.86 m/s, δ=-0.208, err= 3.63m, stall= 22
+    Step  75: v=  0.82 m/s, δ=-0.207, err= 4.57m, stall= 47
+  ✓ RESULTS:
+    Tracking error:   3.225 m (max 5.484m)
+    Velocity:         2.98 m/s (range 0.76-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   71.0% (71/100 steps)
+    Solver failures:  0
+  SCORE: -54.03
+
+[TEST 60/100] W_V=0.20, W_DELTA=0.20, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.498, err= 0.18m, stall=  0
+    Step  25: v=  1.71 m/s, δ=-0.500, err= 2.96m, stall=  0
+    Step  50: v=  1.06 m/s, δ=-0.219, err= 4.15m, stall=  0
+    Step  75: v=  1.02 m/s, δ=-0.279, err= 5.43m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.874 m (max 6.269m)
+    Velocity:         3.21 m/s (range 0.95-16.67)
+    Off-road ratio:   82.0% (82/100 steps)
+    Stalling ratio:   19.0% (19/100 steps)
+    Solver failures:  0
+  SCORE: -40.57
+
+[TEST 61/100] W_V=0.20, W_DELTA=0.25, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.72 m/s, δ=-0.228, err= 1.84m, stall=  0
+    Step  50: v=  0.03 m/s, δ=-0.017, err= 2.19m, stall= 24
+    Step  75: v=  0.02 m/s, δ=-0.017, err= 2.23m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   1.850 m (max 2.266m)
+    Velocity:         2.51 m/s (range 0.02-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -51.75
+
+[TEST 62/100] W_V=0.20, W_DELTA=0.25, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.410, err= 0.18m, stall=  0
+    Step  25: v=  2.98 m/s, δ=+0.500, err= 1.18m, stall=  0
+    Step  50: v=  0.48 m/s, δ=-0.164, err= 2.39m, stall= 21
+    Step  75: v=  0.37 m/s, δ=-0.074, err= 2.98m, stall= 46
+  ✓ RESULTS:
+    Tracking error:   2.193 m (max 3.365m)
+    Velocity:         2.94 m/s (range 0.32-16.67)
+    Off-road ratio:   71.0% (71/100 steps)
+    Stalling ratio:   70.0% (70/100 steps)
+    Solver failures:  0
+  SCORE: -48.69
+
+[TEST 63/100] W_V=0.20, W_DELTA=0.25, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.48 m/s, δ=-0.399, err= 1.99m, stall=  0
+    Step  50: v=  0.70 m/s, δ=-0.151, err= 3.08m, stall= 23
+    Step  75: v=  0.66 m/s, δ=-0.177, err= 3.89m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   2.790 m (max 4.750m)
+    Velocity:         2.88 m/s (range 0.59-16.67)
+    Off-road ratio:   77.0% (77/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -52.89
+
+[TEST 64/100] W_V=0.20, W_DELTA=0.25, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  1.80 m/s, δ=-0.321, err= 2.82m, stall=  0
+    Step  50: v=  0.84 m/s, δ=-0.146, err= 4.01m, stall= 21
+    Step  75: v=  0.81 m/s, δ=-0.184, err= 4.98m, stall= 46
+  ✓ RESULTS:
+    Tracking error:   3.625 m (max 5.845m)
+    Velocity:         3.05 m/s (range 0.70-16.67)
+    Off-road ratio:   83.0% (83/100 steps)
+    Stalling ratio:   70.0% (70/100 steps)
+    Solver failures:  0
+  SCORE: -56.13
+
+[TEST 65/100] W_V=0.20, W_DELTA=0.25, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.60 m/s, δ=-0.289, err= 3.21m, stall=  0
+    Step  50: v=  1.05 m/s, δ=-0.171, err= 4.61m, stall=  0
+    Step  75: v=  1.02 m/s, δ=-0.191, err= 5.74m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.177 m (max 6.749m)
+    Velocity:         3.17 m/s (range 0.94-16.67)
+    Off-road ratio:   84.0% (84/100 steps)
+    Stalling ratio:   18.0% (18/100 steps)
+    Solver failures:  0
+  SCORE: -41.58
+
+[TEST 66/100] W_V=0.20, W_DELTA=0.30, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.00 m/s, δ=+0.500, err= 1.24m, stall=  0
+    Step  50: v=  0.01 m/s, δ=-0.016, err= 2.01m, stall= 21
+    Step  75: v=  0.01 m/s, δ=-0.017, err= 2.02m, stall= 46
+  ✓ RESULTS:
+    Tracking error:   1.717 m (max 2.096m)
+    Velocity:         2.70 m/s (range 0.01-16.67)
+    Off-road ratio:   72.0% (72/100 steps)
+    Stalling ratio:   70.0% (70/100 steps)
+    Solver failures:  0
+  SCORE: -48.72
+
+[TEST 67/100] W_V=0.20, W_DELTA=0.30, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.54 m/s, δ=-0.346, err= 2.40m, stall=  0
+    Step  50: v=  0.45 m/s, δ=-0.149, err= 3.24m, stall= 24
+    Step  75: v=  0.34 m/s, δ=-0.085, err= 3.81m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   2.800 m (max 4.285m)
+    Velocity:         2.67 m/s (range 0.33-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -54.20
+
+[TEST 68/100] W_V=0.20, W_DELTA=0.30, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.18 m/s, δ=-0.191, err= 2.71m, stall=  0
+    Step  50: v=  0.68 m/s, δ=-0.150, err= 3.87m, stall= 24
+    Step  75: v=  0.61 m/s, δ=-0.143, err= 4.75m, stall= 49
+  ✓ RESULTS:
+    Tracking error:   3.489 m (max 5.469m)
+    Velocity:         2.76 m/s (range 0.55-16.67)
+    Off-road ratio:   82.0% (82/100 steps)
+    Stalling ratio:   73.0% (73/100 steps)
+    Solver failures:  0
+  SCORE: -56.39
+
+[TEST 69/100] W_V=0.20, W_DELTA=0.30, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  1.57 m/s, δ=-0.174, err= 3.16m, stall=  0
+    Step  50: v=  0.81 m/s, δ=-0.137, err= 4.39m, stall= 22
+    Step  75: v=  0.77 m/s, δ=-0.176, err= 5.26m, stall= 47
+  ✓ RESULTS:
+    Tracking error:   3.943 m (max 6.227m)
+    Velocity:         3.00 m/s (range 0.73-16.67)
+    Off-road ratio:   84.0% (84/100 steps)
+    Stalling ratio:   71.0% (71/100 steps)
+    Solver failures:  0
+  SCORE: -57.24
+
+[TEST 70/100] W_V=0.20, W_DELTA=0.30, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.62 m/s, δ=-0.208, err= 3.29m, stall=  0
+    Step  50: v=  1.05 m/s, δ=-0.166, err= 4.71m, stall=  0
+    Step  75: v=  1.02 m/s, δ=-0.190, err= 5.86m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.264 m (max 6.883m)
+    Velocity:         3.18 m/s (range 0.93-16.67)
+    Off-road ratio:   84.0% (84/100 steps)
+    Stalling ratio:   19.0% (19/100 steps)
+    Solver failures:  0
+  SCORE: -41.96
+
+[TEST 71/100] W_V=0.20, W_DELTA=0.40, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.95 m/s, δ=+0.500, err= 1.88m, stall=  0
+    Step  50: v=  0.12 m/s, δ=-0.015, err= 2.30m, stall= 23
+    Step  75: v=  0.01 m/s, δ=-0.007, err= 2.34m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   1.923 m (max 2.346m)
+    Velocity:         2.52 m/s (range 0.00-16.67)
+    Off-road ratio:   77.0% (77/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -52.02
+
+[TEST 72/100] W_V=0.20, W_DELTA=0.40, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.82 m/s, δ=-0.096, err= 1.78m, stall=  0
+    Step  50: v=  0.45 m/s, δ=-0.056, err= 2.65m, stall= 23
+    Step  75: v=  0.40 m/s, δ=-0.073, err= 3.20m, stall= 48
+  ✓ RESULTS:
+    Tracking error:   2.357 m (max 3.811m)
+    Velocity:         2.77 m/s (range 0.37-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   72.0% (72/100 steps)
+    Solver failures:  0
+  SCORE: -51.96
+
+[TEST 73/100] W_V=0.20, W_DELTA=0.40, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.63 m/s, δ=-0.230, err= 1.83m, stall=  0
+    Step  50: v=  0.71 m/s, δ=-0.100, err= 2.99m, stall= 22
+    Step  75: v=  0.67 m/s, δ=-0.148, err= 3.92m, stall= 47
+  ✓ RESULTS:
+    Tracking error:   2.753 m (max 4.797m)
+    Velocity:         2.91 m/s (range 0.60-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   71.0% (71/100 steps)
+    Solver failures:  0
+  SCORE: -52.05
+
+[TEST 74/100] W_V=0.20, W_DELTA=0.40, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.499, err= 0.18m, stall=  0
+    Step  25: v=  2.09 m/s, δ=+0.500, err= 1.49m, stall=  0
+    Step  50: v=  0.91 m/s, δ=-0.192, err= 2.92m, stall= 19
+    Step  75: v=  0.79 m/s, δ=-0.118, err= 4.09m, stall= 44
+  ✓ RESULTS:
+    Tracking error:   2.766 m (max 4.965m)
+    Velocity:         3.10 m/s (range 0.74-16.67)
+    Off-road ratio:   74.0% (74/100 steps)
+    Stalling ratio:   68.0% (68/100 steps)
+    Solver failures:  0
+  SCORE: -50.17
+
+[TEST 75/100] W_V=0.20, W_DELTA=0.40, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  1.65 m/s, δ=-0.392, err= 2.61m, stall=  0
+    Step  50: v=  1.07 m/s, δ=-0.195, err= 3.93m, stall=  0
+    Step  75: v=  1.03 m/s, δ=-0.264, err= 5.33m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.723 m (max 6.264m)
+    Velocity:         3.20 m/s (range 0.95-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   18.0% (18/100 steps)
+    Solver failures:  0
+  SCORE: -38.62
+
+[TEST 76/100] W_V=0.30, W_DELTA=0.10, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.08 m/s, δ=+0.500, err= 1.76m, stall=  0
+    Step  50: v=  0.93 m/s, δ=-0.314, err= 3.61m, stall=  7
+    Step  75: v=  0.71 m/s, δ=-0.187, err= 4.36m, stall= 32
+  ✓ RESULTS:
+    Tracking error:   3.136 m (max 5.266m)
+    Velocity:         3.20 m/s (range 0.66-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   56.0% (56/100 steps)
+    Solver failures:  0
+  SCORE: -47.94
+
+[TEST 77/100] W_V=0.30, W_DELTA=0.10, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.10 m/s, δ=+0.500, err= 1.76m, stall=  0
+    Step  50: v=  1.14 m/s, δ=+0.500, err= 3.60m, stall=  0
+    Step  75: v=  0.96 m/s, δ=-0.291, err= 4.74m, stall= 12
+  ✓ RESULTS:
+    Tracking error:   3.274 m (max 5.814m)
+    Velocity:         3.33 m/s (range 0.83-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   36.0% (36/100 steps)
+    Solver failures:  0
+  SCORE: -42.07
+
+[TEST 78/100] W_V=0.30, W_DELTA=0.10, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.74 m/s, δ=-0.500, err= 1.04m, stall=  0
+    Step  50: v=  1.22 m/s, δ=-0.363, err= 3.17m, stall=  0
+    Step  75: v=  1.05 m/s, δ=+0.448, err= 4.80m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.109 m (max 5.613m)
+    Velocity:         3.53 m/s (range 0.97-16.67)
+    Off-road ratio:   71.0% (71/100 steps)
+    Stalling ratio:   13.0% (13/100 steps)
+    Solver failures:  0
+  SCORE: -32.51
+
+[TEST 79/100] W_V=0.30, W_DELTA=0.10, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.87 m/s, δ=+0.500, err= 1.84m, stall=  0
+    Step  50: v=  1.31 m/s, δ=-0.315, err= 3.78m, stall=  0
+    Step  75: v=  1.17 m/s, δ=+0.500, err= 5.17m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.543 m (max 6.627m)
+    Velocity:         3.43 m/s (range 1.05-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -31.54
+
+[TEST 80/100] W_V=0.30, W_DELTA=0.10, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.94 m/s, δ=+0.500, err= 2.82m, stall=  0
+    Step  50: v=  1.40 m/s, δ=-0.500, err= 4.67m, stall=  0
+    Step  75: v=  1.27 m/s, δ=-0.405, err= 5.99m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.245 m (max 7.462m)
+    Velocity:         3.50 m/s (range 1.20-16.67)
+    Off-road ratio:   81.0% (81/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -34.74
+
+[TEST 81/100] W_V=0.30, W_DELTA=0.20, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.88 m/s, δ=+0.500, err= 2.26m, stall=  0
+    Step  50: v=  0.90 m/s, δ=-0.278, err= 3.90m, stall=  9
+    Step  75: v=  0.69 m/s, δ=-0.141, err= 4.57m, stall= 34
+  ✓ RESULTS:
+    Tracking error:   3.384 m (max 5.472m)
+    Velocity:         3.18 m/s (range 0.62-16.67)
+    Off-road ratio:   78.0% (78/100 steps)
+    Stalling ratio:   58.0% (58/100 steps)
+    Solver failures:  0
+  SCORE: -49.78
+
+[TEST 82/100] W_V=0.30, W_DELTA=0.20, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.54 m/s, δ=+0.500, err= 1.03m, stall=  0
+    Step  50: v=  1.09 m/s, δ=-0.249, err= 3.05m, stall=  0
+    Step  75: v=  0.96 m/s, δ=+0.424, err= 4.48m, stall=  9
+  ✓ RESULTS:
+    Tracking error:   3.026 m (max 5.652m)
+    Velocity:         3.43 m/s (range 0.77-16.67)
+    Off-road ratio:   71.0% (71/100 steps)
+    Stalling ratio:   33.0% (33/100 steps)
+    Solver failures:  0
+  SCORE: -38.43
+
+[TEST 83/100] W_V=0.30, W_DELTA=0.20, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.42 m/s, δ=+0.500, err= 1.23m, stall=  0
+    Step  50: v=  1.19 m/s, δ=-0.336, err= 3.44m, stall=  0
+    Step  75: v=  1.06 m/s, δ=+0.477, err= 4.99m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.374 m (max 6.316m)
+    Velocity:         3.49 m/s (range 0.91-16.67)
+    Off-road ratio:   74.0% (74/100 steps)
+    Stalling ratio:   14.0% (14/100 steps)
+    Solver failures:  0
+  SCORE: -34.57
+
+[TEST 84/100] W_V=0.30, W_DELTA=0.20, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.229, err= 0.18m, stall=  0
+    Step  25: v=  2.91 m/s, δ=+0.500, err= 2.95m, stall=  0
+    Step  50: v=  1.26 m/s, δ=-0.204, err= 4.64m, stall=  0
+    Step  75: v=  1.11 m/s, δ=+0.500, err= 5.75m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.204 m (max 7.164m)
+    Velocity:         3.41 m/s (range 1.06-16.67)
+    Off-road ratio:   80.0% (80/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -34.20
+
+[TEST 85/100] W_V=0.30, W_DELTA=0.20, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.96 m/s, δ=+0.500, err= 2.75m, stall=  0
+    Step  50: v=  1.38 m/s, δ=-0.393, err= 4.60m, stall=  0
+    Step  75: v=  1.27 m/s, δ=-0.375, err= 5.96m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.202 m (max 7.479m)
+    Velocity:         3.50 m/s (range 1.20-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -33.70
+
+[TEST 86/100] W_V=0.30, W_DELTA=0.25, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.32 m/s, δ=-0.500, err= 1.15m, stall=  0
+    Step  50: v=  0.93 m/s, δ=-0.201, err= 3.12m, stall=  7
+    Step  75: v=  0.80 m/s, δ=-0.173, err= 4.19m, stall= 32
+  ✓ RESULTS:
+    Tracking error:   2.870 m (max 5.090m)
+    Velocity:         3.28 m/s (range 0.59-16.67)
+    Off-road ratio:   72.0% (72/100 steps)
+    Stalling ratio:   56.0% (56/100 steps)
+    Solver failures:  0
+  SCORE: -45.67
+
+[TEST 87/100] W_V=0.30, W_DELTA=0.25, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.57 m/s, δ=+0.500, err= 2.94m, stall=  0
+    Step  50: v=  1.05 m/s, δ=-0.189, err= 4.51m, stall=  0
+    Step  75: v=  0.93 m/s, δ=-0.278, err= 5.61m, stall= 15
+  ✓ RESULTS:
+    Tracking error:   4.022 m (max 6.481m)
+    Velocity:         3.16 m/s (range 0.78-16.67)
+    Off-road ratio:   81.0% (81/100 steps)
+    Stalling ratio:   39.0% (39/100 steps)
+    Solver failures:  0
+  SCORE: -46.22
+
+[TEST 88/100] W_V=0.30, W_DELTA=0.25, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.97 m/s, δ=-0.500, err= 2.38m, stall=  0
+    Step  50: v=  1.23 m/s, δ=-0.211, err= 4.08m, stall=  0
+    Step  75: v=  1.04 m/s, δ=-0.212, err= 5.14m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.672 m (max 6.459m)
+    Velocity:         3.33 m/s (range 0.99-16.67)
+    Off-road ratio:   78.0% (78/100 steps)
+    Stalling ratio:   9.0% (9/100 steps)
+    Solver failures:  0
+  SCORE: -35.37
+
+[TEST 89/100] W_V=0.30, W_DELTA=0.25, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.251, err= 0.18m, stall=  0
+    Step  25: v=  2.90 m/s, δ=+0.500, err= 2.92m, stall=  0
+    Step  50: v=  1.27 m/s, δ=-0.204, err= 4.63m, stall=  0
+    Step  75: v=  1.11 m/s, δ=+0.500, err= 5.73m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.177 m (max 7.136m)
+    Velocity:         3.41 m/s (range 1.04-16.67)
+    Off-road ratio:   80.0% (80/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -34.18
+
+[TEST 90/100] W_V=0.30, W_DELTA=0.25, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.93 m/s, δ=+0.500, err= 2.81m, stall=  0
+    Step  50: v=  1.40 m/s, δ=-0.417, err= 4.66m, stall=  0
+    Step  75: v=  1.27 m/s, δ=-0.364, err= 5.99m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.240 m (max 7.478m)
+    Velocity:         3.49 m/s (range 1.20-16.67)
+    Off-road ratio:   80.0% (80/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -34.24
+
+[TEST 91/100] W_V=0.30, W_DELTA=0.30, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.09 m/s, δ=+0.500, err= 1.93m, stall=  0
+    Step  50: v=  0.94 m/s, δ=-0.237, err= 3.74m, stall=  8
+    Step  75: v=  0.66 m/s, δ=-0.104, err= 4.53m, stall= 33
+  ✓ RESULTS:
+    Tracking error:   3.258 m (max 5.481m)
+    Velocity:         3.20 m/s (range 0.63-16.67)
+    Off-road ratio:   77.0% (77/100 steps)
+    Stalling ratio:   57.0% (57/100 steps)
+    Solver failures:  0
+  SCORE: -48.86
+
+[TEST 92/100] W_V=0.30, W_DELTA=0.30, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.63 m/s, δ=+0.500, err= 3.22m, stall=  0
+    Step  50: v=  1.01 m/s, δ=-0.187, err= 4.66m, stall=  0
+    Step  75: v=  0.90 m/s, δ=-0.257, err= 5.88m, stall= 24
+  ✓ RESULTS:
+    Tracking error:   4.272 m (max 6.708m)
+    Velocity:         3.19 m/s (range 0.75-16.67)
+    Off-road ratio:   84.0% (84/100 steps)
+    Stalling ratio:   48.0% (48/100 steps)
+    Solver failures:  0
+  SCORE: -50.67
+
+[TEST 93/100] W_V=0.30, W_DELTA=0.30, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.234, err= 0.18m, stall=  0
+    Step  25: v=  2.90 m/s, δ=-0.500, err= 2.65m, stall=  0
+    Step  50: v=  1.19 m/s, δ=-0.200, err= 4.25m, stall=  0
+    Step  75: v=  1.03 m/s, δ=-0.213, err= 5.57m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.853 m (max 6.554m)
+    Velocity:         3.29 m/s (range 0.96-16.67)
+    Off-road ratio:   79.0% (79/100 steps)
+    Stalling ratio:   18.0% (18/100 steps)
+    Solver failures:  0
+  SCORE: -38.75
+
+[TEST 94/100] W_V=0.30, W_DELTA=0.30, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.309, err= 0.18m, stall=  0
+    Step  25: v=  2.99 m/s, δ=+0.500, err= 2.92m, stall=  0
+    Step  50: v=  1.26 m/s, δ=-0.203, err= 4.66m, stall=  0
+    Step  75: v=  1.12 m/s, δ=-0.261, err= 5.76m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.206 m (max 7.154m)
+    Velocity:         3.41 m/s (range 1.07-16.67)
+    Off-road ratio:   82.0% (82/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -35.21
+
+[TEST 95/100] W_V=0.30, W_DELTA=0.30, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.65 m/s, δ=+0.500, err= 3.29m, stall=  0
+    Step  50: v=  1.35 m/s, δ=-0.269, err= 5.01m, stall=  0
+    Step  75: v=  1.27 m/s, δ=-0.325, err= 6.52m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   4.613 m (max 7.738m)
+    Velocity:         3.42 m/s (range 1.20-16.67)
+    Off-road ratio:   84.0% (84/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -36.61
+
+[TEST 96/100] W_V=0.30, W_DELTA=0.40, ANTI_STALL=0.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  2.51 m/s, δ=+0.500, err= 2.87m, stall=  0
+    Step  50: v=  0.81 m/s, δ=-0.104, err= 4.43m, stall= 14
+    Step  75: v=  0.72 m/s, δ=-0.145, err= 5.30m, stall= 39
+  ✓ RESULTS:
+    Tracking error:   3.884 m (max 6.209m)
+    Velocity:         2.99 m/s (range 0.63-16.67)
+    Off-road ratio:   81.0% (81/100 steps)
+    Stalling ratio:   63.0% (63/100 steps)
+    Solver failures:  0
+  SCORE: -53.28
+
+[TEST 97/100] W_V=0.30, W_DELTA=0.40, ANTI_STALL=1.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.20 m/s, δ=+0.500, err= 1.79m, stall=  0
+    Step  50: v=  1.11 m/s, δ=-0.260, err= 3.85m, stall=  0
+    Step  75: v=  0.90 m/s, δ=-0.172, err= 4.95m, stall= 20
+  ✓ RESULTS:
+    Tracking error:   3.435 m (max 6.125m)
+    Velocity:         3.32 m/s (range 0.79-16.67)
+    Off-road ratio:   75.0% (75/100 steps)
+    Stalling ratio:   44.0% (44/100 steps)
+    Solver failures:  0
+  SCORE: -44.14
+
+[TEST 98/100] W_V=0.30, W_DELTA=0.40, ANTI_STALL=1.5
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.137, err= 0.18m, stall=  0
+    Step  25: v=  2.54 m/s, δ=+0.500, err= 2.64m, stall=  0
+    Step  50: v=  1.19 m/s, δ=-0.219, err= 4.28m, stall=  0
+    Step  75: v=  1.08 m/s, δ=-0.249, err= 5.69m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.979 m (max 6.593m)
+    Velocity:         3.23 m/s (range 0.92-16.67)
+    Off-road ratio:   80.0% (80/100 steps)
+    Stalling ratio:   17.0% (17/100 steps)
+    Solver failures:  0
+  SCORE: -39.08
+
+[TEST 99/100] W_V=0.30, W_DELTA=0.40, ANTI_STALL=2.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.17 m/s, δ=+0.500, err= 1.92m, stall=  0
+    Step  50: v=  1.29 m/s, δ=+0.500, err= 3.96m, stall=  0
+    Step  75: v=  1.17 m/s, δ=-0.222, err= 5.39m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.655 m (max 6.797m)
+    Velocity:         3.47 m/s (range 1.02-16.67)
+    Off-road ratio:   76.0% (76/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -31.65
+
+[TEST 100/100] W_V=0.30, W_DELTA=0.40, ANTI_STALL=3.0
+[MPC] Building and caching solver...
+[MPC] Solver cached successfully
+    Step   0: v= 16.67 m/s, δ=-0.500, err= 0.18m, stall=  0
+    Step  25: v=  3.24 m/s, δ=+0.500, err= 1.77m, stall=  0
+    Step  50: v=  1.40 m/s, δ=-0.388, err= 4.05m, stall=  0
+    Step  75: v=  1.28 m/s, δ=-0.364, err= 5.64m, stall=  0
+  ✓ RESULTS:
+    Tracking error:   3.755 m (max 7.191m)
+    Velocity:         3.56 m/s (range 1.17-16.67)
+    Off-road ratio:   75.0% (75/100 steps)
+    Stalling ratio:   0.0% (0/100 steps)
+    Solver failures:  0
+  SCORE: -31.26
+
+================================================================================
+                         TUNING COMPLETE - FINAL REPORT                         
+================================================================================
+
+Top 5 Configurations:
+
+1. SCORE -13.05
+   W_V=0.10, W_DELTA=0.25, ANTI_STALL=0.5
+   Tracking: 1.150m | Velocity: 2.56m/s
+   Off-road: 0.0% | Stalling: 73.0%
+
+2. SCORE -13.10
+   W_V=0.05, W_DELTA=0.25, ANTI_STALL=0.5
+   Tracking: 1.202m | Velocity: 2.56m/s
+   Off-road: 0.0% | Stalling: 73.0%
+
+3. SCORE -13.13
+   W_V=0.10, W_DELTA=0.10, ANTI_STALL=0.5
+   Tracking: 1.226m | Velocity: 2.57m/s
+   Off-road: 0.0% | Stalling: 73.0%
+
+4. SCORE -13.24
+   W_V=0.05, W_DELTA=0.20, ANTI_STALL=0.5
+   Tracking: 1.037m | Velocity: 2.52m/s
+   Off-road: 0.0% | Stalling: 74.0%
+
+5. SCORE -13.31
+   W_V=0.10, W_DELTA=0.20, ANTI_STALL=1.0
+   Tracking: 1.107m | Velocity: 2.46m/s
+   Off-road: 0.0% | Stalling: 74.0%
+
+================================================================================
+                        BEST CONFIGURATION: SCORE -13.05                        
+================================================================================
+
+Weights:
+  W_V = 0.10
+  W_DELTA = 0.25
+  ANTI_STALL_PENALTY = 0.5
+
+Fixed Weights (keep as-is):
+  W_X = 0.3
+  W_Y = 0.3
+  W_THETA = 0.2
+  W_A = 0.05
+  W_A_SMOOTH = 0.5
+  W_DELTA_SMOOTH = 0.5
+
+Metrics:
+  Tracking error:   1.150 m
+  Max error:        2.089 m
+  Mean velocity:    2.56 m/s
+  Velocity range:   0.01 - 16.67 m/s
+  Off-road steps:   0/100 (0.0%)
+  Stalling steps:   73/100 (73.0%)
+  Solver failures:  0
+
+                                RECOMMENDATION:                                 
+✓ GOOD - Off-road < 20%: Configuration is usable
+✗ POOR - Stalling > 30%: Single-layer MPC fundamental limit
+
+✓ Best configuration saved to: best_tuning_config.json
+✓ All results saved to: all_tuning_results.json
+
+Ended: 2026-05-06 04:55:28
+================================================================================

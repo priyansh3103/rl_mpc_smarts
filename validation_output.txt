@@ -1,0 +1,61 @@
+
+==========================================================================================
+                     FULL MPC VALIDATION (FIXED REFERENCE ALIGNMENT)                      
+==========================================================================================
+Traceback (most recent call last):
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/scenario_builder.py", line 45, in <module>
+    _build(args.scenario_py, args.seed)
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/scenario_builder.py", line 33, in _build
+    exec(code, {"__file__": scenario_py})
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/scenario.py", line 13, in <module>
+    gen_scenario(
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/genscenario.py", line 250, in gen_scenario
+    gen_traffic(
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/genscenario.py", line 399, in gen_traffic
+    saved_path = generator.plan_and_save(traffic, name, output_dir, seed=seed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/smarts/sstudio/generators.py", line 191, in plan_and_save
+    subprocess.check_call(
+  File "/usr/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/home/ams-lab/Desktop/Priyansh_smarts/smarts_env/lib/python3.12/site-packages/sumo/bin/duarouter', '--unsorted-input', 'true', '--net-file', '/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/map.net.xml', '--route-files', '/tmp/tmpmdz7qlit/trips.trips.xml', '--output-file', '/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/build/traffic/basic.rou.xml', '--seed', '42', '--ignore-errors', 'false', '--no-step-log', 'true', '--repair', 'true', '--error-log', '/home/ams-lab/.smarts/_duarouter_routing/traffic/basic.log']' returned non-zero exit status 1.
+Command '['/home/ams-lab/Desktop/Priyansh_smarts/smarts_env/bin/python3', 'scenario_builder.py', '/home/ams-lab/Desktop/Priyansh_smarts/smarts_repo/scenarios/sumo/loop_no_traffic/scenario.py', '42']' returned non-zero exit status 1.
+✓ Environment initialized
+
+================ RAW WAYPOINT PATHS ================
+Num paths: 12
+Path 0 length: 80
+  p0: (178.55, 85.33)
+  p1: (177.65, 85.93)
+  p2: (176.72, 86.46)
+Path 1 length: 80
+  p0: (176.79, 82.66)
+  p1: (175.82, 83.30)
+  p2: (174.80, 83.85)
+Path 2 length: 80
+  p0: (175.03, 79.99)
+  p1: (174.17, 80.55)
+  p2: (173.25, 81.04)
+
+Step 0
+Heading (obs): 1.101
+Heading (vel): 0.000
+Diff: 1.101
+
+[REF META] full_paths_count= 12
+[REF META] chosen_path_index= 0
+[REF META] chosen_path_reversed= True
+[REF META] dist0=0.18m (threshold=12.0m)
+[REF META] chosen_path_start= (148.84604234434437, 80.68094044286771, 0.0)
+[REF META] chosen_path_end= (178.55181664026958, 85.3330807998212, 0.0)
+[FRAME CHECK] ego_pos=(np.float64(178.6490971483169), np.float64(85.47974987349258), np.float64(0.0)) ref0=(148.846, 80.681) idx=32
+[RAW PATH SAMPLE] start5=[[178.55181664026958, 85.3330807998212, 0.0], [177.65432499272345, 85.92835587217323, 0.0], [176.71956913432476, 86.45970701445711, 0.0], [175.75934978674331, 86.94737747051225, 0.0], [174.79913043916187, 87.43504792656739, 0.0]]
+[RAW PATH SAMPLE] end5=[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+[RAW PATH SAMPLE] zero_points_in_path=47 (of 80)
+Traceback (most recent call last):
+  File "/home/ams-lab/Desktop/Priyansh_smarts/run_mpc_full_validation.py", line 594, in <module>
+    run_full_mpc_validation(
+  File "/home/ams-lab/Desktop/Priyansh_smarts/run_mpc_full_validation.py", line 240, in run_full_mpc_validation
+    for j in range(1, len(x_win)):
+                          ^^^^^
+UnboundLocalError: cannot access local variable 'x_win' where it is not associated with a value
